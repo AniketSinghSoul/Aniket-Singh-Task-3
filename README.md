@@ -4,6 +4,13 @@ A professional full-stack web application designed for digital creators. It tran
 
 ---
 
+## 🚀 Live Application Preview & Demo Link
+
+- **Local Live Studio URL**: [http://127.0.0.1:8000](http://127.0.0.1:8000)
+- **API Health Endpoint**: [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health)
+
+---
+
 ## Objective
 
 Build a visual application that translates natural-language text descriptions into digital artwork while adhering to best security practices (removing hardcoded secrets from client code), checking image bytes for completeness, managing timeouts and retries with backoff, and supporting a clearly labeled local Demo Mode when API credentials are not configured.
