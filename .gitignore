@@ -1,0 +1,9 @@
+.env
+node_modules/
+__pycache__/
+venv/
+generated_images/*
+!generated_images/.gitkeep
+*.pyc
+*.pyo
+.DS_Store

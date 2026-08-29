@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisionAI Studio | Intelligent AI Image Generator</title>
+  <meta name="description" content="Generate stunning AI images from text descriptions with Gemini AI instruction understanding and Flux/SDXL neural rendering." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <!-- Header / Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+        </div>
+        <div class="brand-text">
+          <h1>VisionAI <span class="badge-pro">STUDIO</span></h1>
+          <p class="tagline">Gemini Vision AI & Neural Image Synthesis</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="status-indicator active" id="aiStatusPill" title="Gemini 3.6 Vision Brain Connected">
+          <span class="pulse-dot"></span>
+          <span class="status-text">Gemini AI Active</span>
+        </div>
+
+        <button class="icon-btn" id="openSettingsBtn" title="API Settings & Config">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+
+        <button class="icon-btn" id="openHistoryBtn" title="Generation Gallery">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span class="history-count-badge" id="historyBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-layout">
+    <!-- Left Column: Controls & Prompt Studio -->
+    <section class="studio-panel">
+      <div class="panel-card">
+        <div class="card-header">
+          <div class="header-title">
+            <i class="fa-solid fa-message"></i>
+            <h2>Image Description & Instructions</h2>
+          </div>
+          <button class="ghost-btn" id="surpriseMeBtn" title="Generate an inspiring random idea">
+            <i class="fa-solid fa-dice-five"></i>
+            <span>Surprise Me</span>
+          </button>
+        </div>
+
+        <!-- Prompt Textarea with counter & helper -->
+        <div class="prompt-box-wrapper">
+          <textarea 
+            id="promptInput" 
+            placeholder="Describe anything you imagine... e.g. 'A futuristic cyberpunk street in neon rain with flying cars, cinematic 8k reflections, vivid colors' or 'A cute baby dragon sleeping on a pile of glowing amethyst crystals'..."
+            rows="4"
+          ></textarea>
+          <div class="prompt-footer">
+            <span class="char-count" id="charCount">0 / 1000</span>
+            <div class="prompt-actions">
+              <button class="text-action-btn" id="clearPromptBtn" title="Clear input">
+                <i class="fa-solid fa-xmark"></i> Clear
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Recognition & Enhancement Toggle -->
+        <div class="ai-enhancer-toggle-card">
+          <div class="toggle-info">
+            <div class="toggle-icon">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <div>
+              <strong>Gemini Prompt Recognition & Refinement</strong>
+              <p>Analyzes your instructions, detects composition, lighting & aesthetic nuances for maximum fidelity.</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="geminiEnhanceToggle" checked />
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <!-- Style Preset Selector -->
+        <div class="control-group">
+          <label class="group-label">
+            <span><i class="fa-solid fa-palette"></i> Artistic Style</span>
+            <span class="selected-label" id="selectedStyleName">Photorealistic</span>
+          </label>
+          <div class="style-grid" id="styleSelector">
+            <button class="style-chip active" data-style="Photorealistic" data-tag="8k UHD, high dynamic range, hyperdetailed photography, sharp focus, f/1.8, cinematic studio lighting">
+              <span class="chip-emoji">📸</span>
+              <span>Photorealistic</span>
+            </button>
+            <button class="style-chip" data-style="Cyberpunk" data-tag="cyberpunk aesthetic, glowing neon lights, holographic billboards, synthwave, moody rain, chromatic aberration, 8k render">
+              <span class="chip-emoji">🏙️</span>
+              <span>Cyberpunk</span>
+            </button>
+            <button class="style-chip" data-style="Anime & Manga" data-tag="high quality modern anime style, Makoto Shinkai aesthetic, Studio Ghibli inspired, vibrant colors, detailed line art, masterpiece">
+              <span class="chip-emoji">⛩️</span>
+              <span>Anime / Manga</span>
+            </button>
+            <button class="style-chip" data-style="3D Disney/Pixar" data-tag="3D animated feature film character render, Pixar style, Disney 3D, adorable expression, Octane 3D render, smooth subsurface scattering">
+              <span class="chip-emoji">🧸</span>
+              <span>3D Pixar Render</span>
+            </button>
+            <button class="style-chip" data-style="Dark Fantasy" data-tag="dark epic fantasy concept art, Elden Ring aesthetic, mystical atmosphere, ancient runes, dramatic volumetric shadows, Unreal Engine 5">
+              <span class="chip-emoji">🐉</span>
+              <span>Dark Fantasy</span>
+            </button>
+            <button class="style-chip" data-style="Cinematic Film" data-tag="cinematic 35mm movie still, anamorphic lens flare, Christopher Nolan style, panavision, dramatic color grading, shallow depth of field">
+              <span class="chip-emoji">🎬</span>
+              <span>Cinematic Film</span>
+            </button>
+            <button class="style-chip" data-style="Oil Painting" data-tag="classical oil painting, visible canvas texture, rich impasto brush strokes, Rembrandt lighting, Renaissance masterpiece">
+              <span class="chip-emoji">🎨</span>
+              <span>Oil Painting</span>
+            </button>
+            <button class="style-chip" data-style="Sci-Fi Holographic" data-tag="futuristic science fiction, gleaming chrome, sleek hard-surface design, luminous energy fields, nebula space background">
+              <span class="chip-emoji">🚀</span>
+              <span>Sci-Fi Future</span>
+            </button>
+            <button class="style-chip" data-style="Watercolor" data-tag="delicate watercolor illustration, fluid pigment bleed, soft pastel tones, textured paper, dreamy artistic splashes">
+              <span class="chip-emoji">🖌️</span>
+              <span>Watercolor</span>
+            </button>
+            <button class="style-chip" data-style="Minimalist Vector" data-tag="modern clean vector art, flat design, bold harmonious color palette, elegant geometric curves, Behance award winner">
+              <span class="chip-emoji">✨</span>
+              <span>Minimalist</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Aspect Ratio Selection -->
+        <div class="control-group">
+          <label class="group-label">
+            <span><i class="fa-solid fa-crop-simple"></i> Aspect Ratio & Format</span>
+            <span class="selected-label" id="selectedAspectName">1:1 Square</span>
+          </label>
+          <div class="aspect-grid" id="aspectSelector">
+            <button class="aspect-card active" data-ratio="1:1" data-width="1024" data-height="1024">
+              <div class="aspect-box ratio-1-1"></div>
+              <span class="aspect-title">1:1</span>
+              <span class="aspect-sub">Square / Post</span>
+            </button>
+            <button class="aspect-card" data-ratio="16:9" data-width="1280" data-height="720">
+              <div class="aspect-box ratio-16-9"></div>
+              <span class="aspect-title">16:9</span>
+              <span class="aspect-sub">Landscape / HD</span>
+            </button>
+            <button class="aspect-card" data-ratio="9:16" data-width="720" data-height="1280">
+              <div class="aspect-box ratio-9-16"></div>
+              <span class="aspect-title">9:16</span>
+              <span class="aspect-sub">Story / Reel</span>
+            </button>
+            <button class="aspect-card" data-ratio="4:3" data-width="1024" data-height="768">
+              <div class="aspect-box ratio-4-3"></div>
+              <span class="aspect-title">4:3</span>
+              <span class="aspect-sub">Standard</span>
+            </button>
+            <button class="aspect-card" data-ratio="3:2" data-width="1080" data-height="720">
+              <div class="aspect-box ratio-3-2"></div>
+              <span class="aspect-title">3:2</span>
+              <span class="aspect-sub">Photography</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Generation Count Selection -->
+        <div class="control-group">
+          <label class="group-label">
+            <span><i class="fa-solid fa-layer-group"></i> Generation Count</span>
+            <span class="selected-label" id="selectedCountLabel">1 Image</span>
+          </label>
+          <div class="style-grid" id="countSelector" style="grid-template-columns: repeat(4, 1fr); gap: 0.5rem; display: grid;">
+            <button class="style-chip active" data-count="1">
+              <span class="chip-emoji">1️⃣</span>
+              <span>1 Image</span>
+            </button>
+            <button class="style-chip" data-count="2">
+              <span class="chip-emoji">2️⃣</span>
+              <span>2 Images</span>
+            </button>
+            <button class="style-chip" data-count="3">
+              <span class="chip-emoji">3️⃣</span>
+              <span>3 Images</span>
+            </button>
+            <button class="style-chip" data-count="4">
+              <span class="chip-emoji">4️⃣</span>
+              <span>4 Images</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Advanced Settings Accordion -->
+        <details class="advanced-accordion" id="advancedAccordion">
+          <summary class="accordion-summary">
+            <span><i class="fa-solid fa-sliders"></i> Advanced Parameters (Engine, Seed, Negative)</span>
+            <i class="fa-solid fa-chevron-down chevron-icon"></i>
+          </summary>
+          <div class="accordion-content">
+            <!-- Model Engine Selection -->
+            <div class="advanced-field">
+              <label for="modelEngineSelect">
+                <span>AI Synthesis Engine:</span>
+              </label>
+              <select id="modelEngineSelect" class="custom-select">
+                <option value="flux" selected>Flux.1 Neural HD (Zero Key Required • High Resolution)</option>
+                <option value="imagen">Google Imagen 3 (Optional AI Studio Key)</option>
+                <option value="turbo">SDXL Turbo (High-Speed Generation)</option>
+                <option value="promptist">Promptist AI Diffusion (Artistic Concept)</option>
+              </select>
+            </div>
+
+            <!-- Negative Prompt -->
+            <div class="advanced-field">
+              <label for="negativePromptInput">
+                <span>Negative Prompt (Exclude Elements):</span>
+              </label>
+              <input 
+                type="text" 
+                id="negativePromptInput" 
+                placeholder="blurry, distorted anatomy, bad hands, lowres, watermark, artifacts, deformed..."
+                value="blurry, distorted hands, extra limbs, low resolution, bad anatomy, text watermark, pixelated"
+              />
+            </div>
+
+            <!-- Seed & Randomizer -->
+            <div class="advanced-row">
+              <div class="advanced-field flex-1">
+                <label for="seedInput">
+                  <span>Generation Seed (-1 for Random):</span>
+                </label>
+                <div class="input-with-btn">
+                  <input type="number" id="seedInput" placeholder="-1" value="-1" />
+                  <button type="button" class="tiny-btn" id="randomizeSeedBtn" title="New Random Seed">
+                    <i class="fa-solid fa-shuffle"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Generate Button -->
+        <div class="action-bar">
+          <button class="primary-generate-btn" id="generateBtn">
+            <span class="btn-content">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span class="btn-text">Generate AI Image</span>
+            </span>
+            <span class="btn-loader" style="display: none;">
+              <i class="fa-solid fa-circle-notch fa-spin"></i>
+              <span class="loader-text">AI is creating your masterpiece...</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Canvas Output & AI Insights -->
+    <section class="display-panel">
+      <!-- Main Preview Card -->
+      <div class="preview-card" id="previewCard">
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-illustration">
+            <div class="floating-ring"></div>
+            <i class="fa-solid fa-image"></i>
+          </div>
+          <h3>Your Vision Awaits</h3>
+          <p>Type your instructions on the left and click <strong>Generate AI Image</strong>. Gemini AI will analyze your description and synthesize a high-resolution visual artwork.</p>
+          <div class="quick-prompts-tray">
+            <span class="tray-label">Quick Ideas:</span>
+            <button class="quick-prompt-tag" data-prompt="A majestic cybernetic lion with glowing gold circuits resting on a neon rooftop overlooking Neo Tokyo at twilight, 8k cinematic">
+              🦁 Cyber Lion
+            </button>
+            <button class="quick-prompt-tag" data-prompt="A cozy enchanted treehouse library filled with floating glowing spellbooks, starlight through crystal windows, studio ghibli aesthetic">
+              📚 Enchanted Library
+            </button>
+            <button class="quick-prompt-tag" data-prompt="A hyperrealistic astronaut floating in deep cosmos surrounded by kaleidoscopic cosmic nebulae and iridescent crystal asteroids">
+              👨‍🚀 Deep Space
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading State Overlay -->
+        <div class="generation-loader-overlay" id="loaderOverlay" style="display: none;">
+          <div class="loader-visual">
+            <div class="cyber-spinner">
+              <div class="spinner-ring ring-1"></div>
+              <div class="spinner-ring ring-2"></div>
+              <div class="spinner-ring ring-3"></div>
+              <i class="fa-solid fa-wand-magic-sparkles center-icon"></i>
+            </div>
+          </div>
+          <div class="loader-info">
+            <h4 id="loaderStepTitle">Gemini AI is processing instructions...</h4>
+            <p id="loaderStepDetail">Analyzing visual semantics, lighting parameters and scene composition</p>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+            <div class="progress-steps-list">
+              <span class="step-badge active" id="step1">1. AI Vision Analysis</span>
+              <span class="step-badge" id="step2">2. Prompt Refinement</span>
+              <span class="step-badge" id="step3">3. Neural Diffusion</span>
+              <span class="step-badge" id="step4">4. Canvas Rendering</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image Display Frame -->
+        <div class="image-frame" id="imageFrame" style="display: none;">
+          <!-- Dynamically filled with single image-wrapper or multi-image grid -->
+          <div id="imageResultsContainer" class="single-image-layout" style="width: 100%; height: 100%;">
+            <div class="image-wrapper" id="imageWrapper">
+              <img id="generatedImage" src="" alt="AI Generated Artwork" />
+              <div class="image-hover-overlay">
+                <button class="overlay-action-btn" id="overlayZoomBtn" title="Fullscreen Zoom">
+                  <i class="fa-solid fa-maximize"></i>
+                </button>
+                <button class="overlay-action-btn" id="overlayDownloadBtn" title="Download Image">
+                  <i class="fa-solid fa-download"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image Controls Bar -->
+          <div class="image-controls-bar">
+            <div class="left-tools">
+              <button class="control-btn" id="downloadBtn" title="Download in Full Resolution">
+                <i class="fa-solid fa-download"></i>
+                <span>Download</span>
+              </button>
+              <button class="control-btn" id="downloadAllBtn" style="display: none;" title="Download All Images">
+                <i class="fa-solid fa-cloud-arrow-down"></i>
+                <span>Download All</span>
+              </button>
+              <button class="control-btn" id="copyImgBtn" title="Copy Image to Clipboard">
+                <i class="fa-solid fa-copy"></i>
+                <span>Copy Image</span>
+              </button>
+              <button class="control-btn" id="fullscreenBtn" title="View Fullscreen">
+                <i class="fa-solid fa-expand"></i>
+                <span>Enlarge</span>
+              </button>
+            </div>
+            <div class="right-tools">
+              <button class="control-btn primary-tint" id="rerollBtn" title="Regenerate with a new random seed">
+                <i class="fa-solid fa-arrows-rotate"></i>
+                <span>Re-roll</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Recognition & Semantic Breakdown Card -->
+      <div class="ai-breakdown-card" id="aiBreakdownCard" style="display: none;">
+        <div class="breakdown-header">
+          <div class="header-left">
+            <i class="fa-solid fa-brain glow-icon"></i>
+            <h3>Gemini AI Recognition & Vision Insights</h3>
+          </div>
+          <span class="model-badge">Gemini 3.6 Flash</span>
+        </div>
+
+        <div class="breakdown-grid">
+          <div class="breakdown-item">
+            <span class="item-label"><i class="fa-solid fa-bullseye"></i> Recognized Subject</span>
+            <span class="item-value" id="insightSubject">Floating Crystal Palace</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="item-label"><i class="fa-solid fa-paint-brush"></i> Detected Aesthetic</span>
+            <span class="item-value" id="insightStyle">Cinematic Concept Art</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="item-label"><i class="fa-solid fa-cloud-moon"></i> Scene Mood & Tone</span>
+            <span class="item-value" id="insightMood">Ethereal, Serene</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="item-label"><i class="fa-solid fa-palette"></i> Color Harmony</span>
+            <div class="color-palette-chips" id="insightColors">
+              <!-- Dynamically populated color swatches -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Enhanced Prompt Block -->
+        <div class="enhanced-prompt-block">
+          <div class="prompt-block-header" id="toggleEnhancedPrompt">
+            <span><i class="fa-solid fa-wand-magic"></i> Gemini Enhanced Prompt:</span>
+            <button class="copy-tiny-btn" id="copyEnhancedPromptBtn" title="Copy enhanced prompt">
+              <i class="fa-solid fa-copy"></i> Copy
+            </button>
+          </div>
+          <p class="enhanced-prompt-text" id="enhancedPromptText"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- History Gallery Drawer / Modal -->
+  <div class="modal-backdrop" id="historyModalBackdrop" style="display: none;">
+    <div class="modal-content history-modal">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <h3>Generation History</h3>
+          <span class="history-badge" id="modalHistoryCount">0 items</span>
+        </div>
+        <div class="modal-actions">
+          <button class="ghost-danger-btn" id="clearAllHistoryBtn" title="Clear all saved generations">
+            <i class="fa-solid fa-trash"></i> Clear All
+          </button>
+          <button class="close-modal-btn" id="closeHistoryModalBtn">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="history-grid" id="historyGrid">
+          <!-- History cards dynamically injected here -->
+        </div>
+        <div class="empty-history" id="emptyHistoryNotice" style="display: none;">
+          <i class="fa-solid fa-images"></i>
+          <p>No generations saved yet. Create your first image to build your gallery!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (API Key & Configuration) -->
+  <div class="modal-backdrop" id="settingsModalBackdrop" style="display: none;">
+    <div class="modal-content settings-modal">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="fa-solid fa-sliders"></i>
+          <h3>Server API Configuration</h3>
+        </div>
+        <button class="close-modal-btn" id="closeSettingsModalBtn">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-item">
+          <label class="setting-label">
+            <span>Server Connection Status:</span>
+            <span class="badge-status verified" id="keyStatusBadge">Connected</span>
+          </label>
+        </div>
+
+        <div class="setting-item" style="margin-top: 1rem;">
+          <label class="setting-label" for="googleApiKeyInput">
+            <span><i class="fa-solid fa-key" style="color: var(--accent-color);"></i> Google / Gemini API Key:</span>
+          </label>
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+            <input type="password" id="googleApiKeyInput" placeholder="Paste your AI Studio API Key (AIzaSy...)" style="flex: 1; padding: 0.6rem 0.8rem; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-family: monospace;" />
+            <button class="primary-btn" id="saveApiKeyBtn" style="white-space: nowrap; padding: 0.6rem 1.2rem; cursor: pointer;">Save Key</button>
+          </div>
+          <p class="setting-help" style="margin-top: 0.5rem; line-height: 1.4; color: var(--text-secondary); font-size: 0.85rem;">
+            Powers <strong>Google Imagen 3</strong> image generation & <strong>Gemini Vision Brain</strong> prompt analysis. Keys are saved securely in server environment.
+          </p>
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <div class="info-box">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <strong>High-Performance Dual Engine Architecture</strong>
+            <p>1. <strong>Gemini Vision Brain:</strong> Deconstructs your natural language instructions into high-precision prompt semantics on the server.</p>
+            <p>2. <strong>Flux / SDXL Ultra HD Engine:</strong> Synthesizes uncompressed images through the secure backend proxy API.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="primary-btn" id="closeSettingsModalBtn2" style="width: 100%;">Close Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightboxBackdrop" style="display: none;">
+    <button class="lightbox-close-btn" id="closeLightboxBtn" title="Close fullscreen">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="lightbox-container">
+      <img id="lightboxImage" src="" alt="Fullscreen AI Artwork" />
+      <div class="lightbox-caption">
+        <p id="lightboxPrompt"></p>
+        <div class="lightbox-actions">
+          <button class="lightbox-btn" id="lightboxDownloadBtn">
+            <i class="fa-solid fa-download"></i> Download Full Resolution
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
